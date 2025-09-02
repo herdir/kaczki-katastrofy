@@ -16,6 +16,8 @@ This website is designed as a scrollable one-pager with internal navigation link
 - Accessibility compliant
 - Spam protection for contact information
 - Language toggle (PL | EN)
+- Flexbox layout for service cards and contact boxes
+- Hardware-accelerated animations for smooth performance
 
 ## File Structure
 
