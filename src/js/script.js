@@ -1,0 +1,748 @@
+/**
+ * Book Promotion Company Website
+ * Main JavaScript File
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize the website functionality
+    initNavigation();
+    initParallaxEffect();
+    initLazyLoading();
+    initEmailProtection();
+    initScrollAnimations();
+    initCarousel();
+    updateCopyrightYear();
+    initBackToTop();
+});
+
+/**
+ * Initialize back to top functionality
+ */
+function initBackToTop() {
+    const backToTopLink = document.getElementById('back-to-top');
+    
+    if (backToTopLink) {
+        backToTopLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+}
+
+/**
+ * Initialize the navigation functionality
+ */
+function initNavigation() {
+    console.log('Initializing navigation');
+    
+    // Variables
+    const header = document.getElementById('header');
+    const menuToggle = document.querySelector('.mobile-menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const navLinks = document.querySelectorAll('#main-nav a');
+    const languageToggle = document.querySelectorAll('.language-toggle span');
+    const enLang = document.getElementById('en-lang');
+    const plLang = document.getElementById('pl-lang');
+    
+    console.log('Language buttons found:', {
+        enLang: !!enLang,
+        plLang: !!plLang
+    });
+    
+    // Handle scroll events for the header
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+            if (window.innerWidth > 768) {
+                // Only collapse header on scroll for desktop
+                header.querySelector('.header-bg-img').style.maxHeight = '80px';
+            }
+        } else {
+            header.classList.remove('scrolled');
+            if (window.innerWidth > 768) {
+                // Only expand header on scroll for desktop
+                header.querySelector('.header-bg-img').style.maxHeight = '120px';
+            }
+        }
+        
+        // Update active navigation link based on scroll position
+        updateActiveNavLink();
+    });
+    
+    // Mobile menu toggle
+    if (menuToggle) {
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+    }
+    
+    // Navigation links smooth scroll
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Close mobile menu if open
+            if (mainNav.classList.contains('active')) {
+                mainNav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+            
+            // Get the target section id
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                // Smooth scroll to the section
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80, // Adjust for header height
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Language toggle functionality - add direct event listeners to each button
+    const enLangBtn = document.getElementById('en-lang');
+    const plLangBtn = document.getElementById('pl-lang');
+    
+    if (enLangBtn) {
+        enLangBtn.addEventListener('click', function() {
+            console.log('English language button clicked');
+            
+            // Update active states
+            enLangBtn.classList.add('active');
+            if (plLangBtn) plLangBtn.classList.remove('active');
+            
+            // Update navigation visibility
+            const plNav = document.querySelector('.nav-links.pl');
+            const enNav = document.querySelector('.nav-links.en');
+            
+            if (plNav) plNav.classList.add('hidden');
+            if (enNav) enNav.classList.remove('hidden');
+            
+            // Update content
+            switchToEnglish();
+        });
+    }
+    
+    if (plLangBtn) {
+        plLangBtn.addEventListener('click', function() {
+            console.log('Polish language button clicked');
+            
+            // Update active states
+            plLangBtn.classList.add('active');
+            if (enLangBtn) enLangBtn.classList.remove('active');
+            
+            // Update navigation visibility
+            const plNav = document.querySelector('.nav-links.pl');
+            const enNav = document.querySelector('.nav-links.en');
+            
+            if (enNav) enNav.classList.add('hidden');
+            if (plNav) plNav.classList.remove('hidden');
+            
+            // Update content
+            switchToPolish();
+        });
+    }
+}
+
+/**
+ * Switch website content to English
+ */
+function switchToEnglish() {
+    console.log('Executing switchToEnglish function');
+    
+    // About section
+    const aboutHeading = document.querySelector('#about h2');
+    if (aboutHeading) {
+        aboutHeading.textContent = 'About Me';
+    }
+    
+    // About section paragraphs
+    const aboutParagraphs = document.querySelectorAll('#about .text-content p');
+    if (aboutParagraphs.length >= 3) {
+        aboutParagraphs[0].textContent = 'Hello! I\'m Katarzyna Domańska, founder of Duck Catastrophe Promotion Agency. I\'m passionate about reading children\'s books and dedicated to promoting valuable literature and culture.';
+        aboutParagraphs[1].textContent = 'My mission is to connect exceptional books with their ideal audience, with a special focus on children\'s literature. I believe good books have the power to change lives and shape young minds.';
+        aboutParagraphs[2].textContent = 'With my experience and creativity, I help authors and publishers reach a wider audience, creating meaningful connections between creators and readers.';
+    }
+    
+    // Services section
+    const servicesHeading = document.querySelector('#services h2');
+    if (servicesHeading) {
+        servicesHeading.textContent = 'My Services';
+    }
+    
+    // Update service cards
+    const serviceCards = document.querySelectorAll('.service-card');
+    if (serviceCards.length >= 4) {
+        // First service card
+        if (serviceCards[0]) {
+            const heading = serviceCards[0].querySelector('h3');
+            const paragraph = serviceCards[0].querySelector('p');
+            const img = serviceCards[0].querySelector('img');
+            
+            if (heading) heading.textContent = 'Children\'s Book Promotion';
+            if (paragraph) paragraph.textContent = 'Specialized promotion of children\'s books, taking into account their educational and cultural values.';
+            if (img) img.alt = 'Book Promotion';
+        }
+        
+        // Second service card
+        if (serviceCards[1]) {
+            const heading = serviceCards[1].querySelector('h3');
+            const paragraph = serviceCards[1].querySelector('p');
+            const img = serviceCards[1].querySelector('img');
+            
+            if (heading) heading.textContent = 'Author Promotion';
+            if (paragraph) paragraph.textContent = 'Building personal branding and platform for authors to better connect with readers and industry professionals.';
+            if (img) img.alt = 'Author Promotion';
+        }
+        
+        // Third service card
+        if (serviceCards[2]) {
+            const heading = serviceCards[2].querySelector('h3');
+            const paragraph = serviceCards[2].querySelector('p');
+            const img = serviceCards[2].querySelector('img');
+            
+            if (heading) heading.textContent = 'Event Organization';
+            if (paragraph) paragraph.textContent = 'Organization of author meetings, readings, and other literary events that create unforgettable experiences.';
+            if (img) img.alt = 'Event Organization';
+        }
+        
+        // Fourth service card
+        if (serviceCards[3]) {
+            const heading = serviceCards[3].querySelector('h3');
+            const paragraph = serviceCards[3].querySelector('p');
+            const img = serviceCards[3].querySelector('img');
+            
+            if (heading) {
+                heading.textContent = 'Social Media Management';
+                // Ensure the long-title class is present for proper styling
+                if (!heading.classList.contains('long-title')) {
+                    heading.classList.add('long-title');
+                }
+            }
+            if (paragraph) paragraph.textContent = 'Strategic content creation and community building across various platforms, promoting valuable children\'s literature.';
+            if (img) img.alt = 'Social Media';
+        }
+    }
+    
+    // Contact section
+    const contactHeading = document.querySelector('#contact h2');
+    if (contactHeading) {
+        contactHeading.textContent = 'Contact';
+    }
+    
+    // Contact items
+    const contactItems = document.querySelectorAll('.contact-item');
+    if (contactItems.length >= 3) {
+        // Email contact item
+        if (contactItems[0]) {
+            const heading = contactItems[0].querySelector('h3');
+            if (heading) heading.textContent = 'Email';
+        }
+        
+        // Social media contact item
+        if (contactItems[1]) {
+            const heading = contactItems[1].querySelector('h3');
+            const findMeText = contactItems[1].querySelector('p');
+            
+            if (heading) heading.textContent = 'Social Media';
+            if (findMeText) findMeText.textContent = 'Find me on:';
+        }
+        
+        // Location contact item
+        if (contactItems[2]) {
+            const heading = contactItems[2].querySelector('h3');
+            const locationText = contactItems[2].querySelector('p');
+            
+            if (heading) heading.textContent = 'Location';
+            if (locationText) locationText.textContent = 'Warsaw, Poland';
+            
+            // Ensure the location-item class is present
+            if (!contactItems[2].classList.contains('location-item')) {
+                contactItems[2].classList.add('location-item');
+            }
+        }
+    }
+    
+    // Footer
+    const copyright = document.querySelector('.copyright');
+    if (copyright) {
+        copyright.innerHTML = `© <span id="current-year">2025</span> Duck Catastrophe Promotion Agency - Katarzyna Domańska. All rights reserved.`;
+        // Make sure the year span still has the current year
+        updateCopyrightYear();
+    }
+    
+    // Update mobile menu toggle aria-label
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    if (mobileMenuToggle) {
+        mobileMenuToggle.setAttribute('aria-label', 'Toggle mobile menu');
+    }
+}
+
+/**
+ * Switch website content to Polish
+ */
+function switchToPolish() {
+    console.log('Executing switchToPolish function');
+    
+    // About section
+    const aboutHeading = document.querySelector('#about h2');
+    if (aboutHeading) {
+        aboutHeading.textContent = 'O Mnie';
+    }
+    
+    // About section paragraphs
+    const aboutParagraphs = document.querySelectorAll('#about .text-content p');
+    if (aboutParagraphs.length >= 3) {
+        aboutParagraphs[0].textContent = 'Cześć! Jestem Katarzyna Domańska, założycielka Agencji Promocyjnej Kaczki Katastrofy. Z pasjami czytam książki dla dzieci i poświęcam się promocji wartościowej literatury oraz kultury.';
+        aboutParagraphs[1].textContent = 'Moja misja to łączenie wyjątkowych książek z ich idealną publicznością, ze szczególnym uwzględnieniem literatury dziecięcej. Wierzę, że dobre książki mają moc zmieniania życia i kształtowania młodych umysłów.';
+        aboutParagraphs[2].textContent = 'Dzięki mojemu doświadczeniu i kreatywności, pomagam autorom i wydawcom dotrzeć do szerszej publiczności, tworząc znaczące połączenia między twórcami a czytelnikami.';
+    }
+    
+    // Services section
+    const servicesHeading = document.querySelector('#services h2');
+    if (servicesHeading) {
+        servicesHeading.textContent = 'Moje Usługi';
+    }
+    
+    // Update service cards
+    const serviceCards = document.querySelectorAll('.service-card');
+    if (serviceCards.length >= 4) {
+        // First service card
+        if (serviceCards[0]) {
+            const heading = serviceCards[0].querySelector('h3');
+            const paragraph = serviceCards[0].querySelector('p');
+            const img = serviceCards[0].querySelector('img');
+            
+            if (heading) heading.textContent = 'Promocja Książek dla Dzieci';
+            if (paragraph) paragraph.textContent = 'Specjalistyczna promocja książek dziecięcych, z uwzględnieniem ich wartości edukacyjnych i kulturowych.';
+            if (img) img.alt = 'Promocja Książek';
+        }
+        
+        // Second service card
+        if (serviceCards[1]) {
+            const heading = serviceCards[1].querySelector('h3');
+            const paragraph = serviceCards[1].querySelector('p');
+            const img = serviceCards[1].querySelector('img');
+            
+            if (heading) heading.textContent = 'Promocja Autorów';
+            if (paragraph) paragraph.textContent = 'Budowanie marki osobistej i platformy dla autorów, aby mogli lepiej łączyć się z czytelnikami i profesjonalistami z branży.';
+            if (img) img.alt = 'Promocja Autorów';
+        }
+        
+        // Third service card
+        if (serviceCards[2]) {
+            const heading = serviceCards[2].querySelector('h3');
+            const paragraph = serviceCards[2].querySelector('p');
+            const img = serviceCards[2].querySelector('img');
+            
+            if (heading) heading.textContent = 'Organizacja Wydarzeń';
+            if (paragraph) paragraph.textContent = 'Organizacja spotkań autorskich, czytań i innych wydarzeń literackich, które tworzą niezapomniane doświadczenia.';
+            if (img) img.alt = 'Organizacja Wydarzeń';
+        }
+        
+        // Fourth service card
+        if (serviceCards[3]) {
+            const heading = serviceCards[3].querySelector('h3');
+            const paragraph = serviceCards[3].querySelector('p');
+            const img = serviceCards[3].querySelector('img');
+            
+            if (heading) {
+                heading.textContent = 'Zarządzanie Mediami Społecznościowymi';
+                // Ensure the long-title class is present for proper styling
+                if (!heading.classList.contains('long-title')) {
+                    heading.classList.add('long-title');
+                }
+            }
+            if (paragraph) paragraph.textContent = 'Strategiczne tworzenie treści i budowanie społeczności na różnych platformach, promujących wartościową literaturę dziecięcą.';
+            if (img) img.alt = 'Media Społecznościowe';
+        }
+    }
+    
+    // Contact section
+    const contactHeading = document.querySelector('#contact h2');
+    if (contactHeading) {
+        contactHeading.textContent = 'Kontakt';
+    }
+    
+    // Contact items
+    const contactItems = document.querySelectorAll('.contact-item');
+    if (contactItems.length >= 3) {
+        // Email contact item
+        if (contactItems[0]) {
+            const heading = contactItems[0].querySelector('h3');
+            if (heading) heading.textContent = 'Email';
+        }
+        
+        // Social media contact item
+        if (contactItems[1]) {
+            const heading = contactItems[1].querySelector('h3');
+            const findMeText = contactItems[1].querySelector('p');
+            
+            if (heading) heading.textContent = 'Social Media';
+            if (findMeText) findMeText.textContent = 'Znajdź mnie na:';
+        }
+        
+        // Location contact item
+        if (contactItems[2]) {
+            const heading = contactItems[2].querySelector('h3');
+            const locationText = contactItems[2].querySelector('p');
+            
+            if (heading) heading.textContent = 'Lokalizacja';
+            if (locationText) locationText.textContent = 'Warszawa, Polska';
+            
+            // Ensure the location-item class is present
+            if (!contactItems[2].classList.contains('location-item')) {
+                contactItems[2].classList.add('location-item');
+            }
+        }
+    }
+    
+    // Footer
+    const copyright = document.querySelector('.copyright');
+    if (copyright) {
+        copyright.innerHTML = `© <span id="current-year">2025</span> Agencja Promocyjna Kaczki Katastrofy - Katarzyna Domańska. Wszelkie prawa zastrzeżone.`;
+        // Make sure the year span still has the current year
+        updateCopyrightYear();
+    }
+    
+    // Update mobile menu toggle aria-label
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    if (mobileMenuToggle) {
+        mobileMenuToggle.setAttribute('aria-label', 'Przełącz menu mobilne');
+    }
+}
+
+/**
+ * Update the active navigation link based on scroll position
+ */
+function updateActiveNavLink() {
+    const sections = document.querySelectorAll('.chapter');
+    const navLinks = document.querySelectorAll('#main-nav a');
+    
+    // Get current scroll position
+    const scrollPosition = window.scrollY + 100; // Adding offset for better UX
+    
+    // Check which section is in view
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            // Remove active class from all links
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Add active class to corresponding links in both language menus
+            const plLink = document.querySelector(`.nav-links.pl a[href="#${sectionId}"]`);
+            const enLink = document.querySelector(`.nav-links.en a[href="#${sectionId}"]`);
+            
+            if (plLink) plLink.classList.add('active');
+            if (enLink) enLink.classList.add('active');
+        }
+    });
+}
+
+/**
+ * Initialize parallax scrolling effect
+ */
+function initParallaxEffect() {
+    const parallaxBg = document.querySelector('.parallax-bg');
+    
+    if (parallaxBg) {
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            parallaxBg.style.transform = `translateY(${scrollY * 0.5}px)`;
+        });
+    }
+    
+    // Create parallax effect for each section
+    const sections = document.querySelectorAll('.chapter');
+    
+    sections.forEach(section => {
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            const sectionTop = section.offsetTop;
+            const distance = scrollY - sectionTop;
+            
+            // Only apply effect when section is in view
+            if (distance > -window.innerHeight && distance < window.innerHeight) {
+                // Apply different parallax rates to different elements
+                const headings = section.querySelectorAll('h2, h3');
+                const paragraphs = section.querySelectorAll('p');
+                
+                headings.forEach(heading => {
+                    heading.style.transform = `translateY(${distance * 0.1}px)`;
+                });
+                
+                paragraphs.forEach((paragraph, index) => {
+                    paragraph.style.transform = `translateY(${distance * 0.05 * (index + 1)}px)`;
+                });
+            }
+        });
+    });
+}
+
+/**
+ * Initialize lazy loading for images
+ */
+function initLazyLoading() {
+    // Check if browser supports Intersection Observer
+    if ('IntersectionObserver' in window) {
+        const lazyImages = document.querySelectorAll('[data-src]');
+        
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => {
+            imageObserver.observe(img);
+        });
+    } else {
+        // Fallback for browsers that don't support Intersection Observer
+        let lazyImages = document.querySelectorAll('[data-src]');
+        let active = false;
+        
+        const lazyLoad = function() {
+            if (active === false) {
+                active = true;
+                
+                setTimeout(function() {
+                    lazyImages.forEach(lazyImage => {
+                        if ((lazyImage.getBoundingClientRect().top <= window.innerHeight && lazyImage.getBoundingClientRect().bottom >= 0) && getComputedStyle(lazyImage).display !== 'none') {
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImage.removeAttribute('data-src');
+                            
+                            lazyImages = Array.from(lazyImages).filter(image => image !== lazyImage);
+                            
+                            if (lazyImages.length === 0) {
+                                document.removeEventListener('scroll', lazyLoad);
+                                window.removeEventListener('resize', lazyLoad);
+                                window.removeEventListener('orientationchange', lazyLoad);
+                            }
+                        }
+                    });
+                    
+                    active = false;
+                }, 200);
+            }
+        };
+        
+        document.addEventListener('scroll', lazyLoad);
+        window.addEventListener('resize', lazyLoad);
+        window.addEventListener('orientationchange', lazyLoad);
+    }
+}
+
+/**
+ * Initialize email protection to prevent spam bots
+ */
+function initEmailProtection() {
+    // Email obfuscation
+    const encodedEmails = document.querySelectorAll('.encoded-email');
+    
+    encodedEmails.forEach(email => {
+        const name = email.getAttribute('data-name');
+        const domain = email.getAttribute('data-domain');
+        const tld = email.getAttribute('data-tld');
+        
+        // Create a display version with obfuscation that humans can read but bots struggle with
+        const displayEmail = `${name} [at] ${domain} [dot] ${tld}`;
+        
+        // Create a span with the obfuscated email
+        const emailSpan = document.createElement('span');
+        emailSpan.textContent = displayEmail;
+        
+        // Clear the element and add the new content
+        email.innerHTML = '';
+        email.appendChild(emailSpan);
+        
+        // Add click event
+        email.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = `mailto:${name}@${domain}.${tld}`;
+        });
+        
+        // Add styling to indicate it's clickable
+        email.style.cursor = 'pointer';
+        email.setAttribute('title', 'Click to email us');
+        email.classList.add('protected-email');
+    });
+}
+
+/**
+ * Initialize scroll animations
+ */
+function initScrollAnimations() {
+    // Disable all animations for service cards and contact items to prevent text movement
+    // Only animate headings and other content that doesn't contain text that needs to be fixed
+    if ('IntersectionObserver' in window) {
+        // Explicitly exclude any elements with no-animation class and any children of elements with no-animation class
+        const elements = document.querySelectorAll('.chapter h2:not(.no-animation):not(.no-animation *)');
+        
+        // Remove any fade-in classes from no-animation elements to be certain
+        document.querySelectorAll('.no-animation, .no-animation *').forEach(el => {
+            el.classList.remove('fade-in');
+        });
+        
+        const options = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                // Extra check to make sure we don't animate no-animation elements
+                if (entry.isIntersecting && 
+                    !entry.target.classList.contains('no-animation') && 
+                    !entry.target.closest('.no-animation')) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+        
+        elements.forEach(element => {
+            observer.observe(element);
+        });
+    }
+}
+
+/**
+ * Update copyright year in footer
+ */
+function updateCopyrightYear() {
+    const yearElement = document.getElementById('current-year');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+}
+
+/**
+ * Initialize the events carousel
+ */
+function initCarousel() {
+    const carouselTrack = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    const prevButton = document.querySelector('.carousel-control.prev');
+    const nextButton = document.querySelector('.carousel-control.next');
+    
+    if (!carouselTrack || slides.length === 0) return;
+    
+    let currentIndex = 0;
+    let intervalId;
+    const autoPlayDelay = 6000; // 6 seconds
+    
+    // Function to show a specific slide
+    const showSlide = (index) => {
+        // Handle index bounds
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        
+        // Update current index
+        currentIndex = index;
+        
+        // Hide all slides and remove active class
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Show current slide
+        slides[currentIndex].classList.add('active');
+        
+        // Update indicators
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === currentIndex);
+        });
+    };
+    
+    // Initialize first slide
+    showSlide(0);
+    
+    // Auto-play functionality
+    const startAutoPlay = () => {
+        stopAutoPlay(); // Clear any existing interval
+        intervalId = setInterval(() => {
+            showSlide(currentIndex + 1);
+        }, autoPlayDelay);
+    };
+    
+    const stopAutoPlay = () => {
+        if (intervalId) {
+            clearInterval(intervalId);
+        }
+    };
+    
+    // Event listeners
+    if (prevButton) {
+        prevButton.addEventListener('click', () => {
+            showSlide(currentIndex - 1);
+            startAutoPlay(); // Reset timer on manual navigation
+        });
+    }
+    
+    if (nextButton) {
+        nextButton.addEventListener('click', () => {
+            showSlide(currentIndex + 1);
+            startAutoPlay(); // Reset timer on manual navigation
+        });
+    }
+    
+    // Indicator buttons
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            showSlide(index);
+            startAutoPlay(); // Reset timer on manual navigation
+        });
+    });
+    
+    // Pause autoplay on hover
+    const carouselContainer = document.querySelector('.carousel-container');
+    if (carouselContainer) {
+        carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+        carouselContainer.addEventListener('mouseleave', startAutoPlay);
+    }
+    
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    carouselTrack.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    carouselTrack.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+    
+    const handleSwipe = () => {
+        const swipeThreshold = 50;
+        if (touchEndX < touchStartX - swipeThreshold) {
+            // Swipe left, go to next slide
+            showSlide(currentIndex + 1);
+            startAutoPlay();
+        } else if (touchEndX > touchStartX + swipeThreshold) {
+            // Swipe right, go to previous slide
+            showSlide(currentIndex - 1);
+            startAutoPlay();
+        }
+    };
+    
+    // Start autoplay
+    startAutoPlay();
+}

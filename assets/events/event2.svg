@@ -1,0 +1,9 @@
+<!-- This is an SVG placeholder for a book event image -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#FFC107" />
+  <text x="400" y="100" font-family="Arial" font-size="36" fill="#333333" text-anchor="middle">Targi Książki dla Dzieci</text>
+  <text x="400" y="150" font-family="Arial" font-size="24" fill="#333333" text-anchor="middle">Kraków, 5-8 października 2025</text>
+  <rect x="200" y="180" width="400" height="150" fill="#F0E6D2" rx="10" ry="10" />
+  <text x="400" y="260" font-family="Arial" font-size="28" fill="#9C27B0" text-anchor="middle">Prezentacja Nowości</text>
+  <text x="400" y="300" font-family="Arial" font-size="20" fill="#9C27B0" text-anchor="middle">Promocje | Konkursy | Wystawy</text>
+</svg>

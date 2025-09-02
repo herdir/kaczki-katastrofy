@@ -1,0 +1,1448 @@
+/* 
+* Book Promotion Company Website
+* Main Stylesheet
+*/
+
+/* ===== VARIABLES ===== */
+:root {
+    /* Colors - easily customizable later */
+    --primary-color: #9C27B0;
+    --secondary-color: #FFC107;
+    --text-color: #333333;
+    --light-text: #FFFFFF;
+    --background-color: #FFFAF0;
+    --page-background: #F0E6D2;
+    --section-background: rgba(255, 255, 255, 0.7);
+    --border-color: #E0E0E0;
+    --line-color: #A0C0E0;
+    --margin-color: rgba(255, 150, 150, 0.5);
+    
+    /* Typography */
+    --heading-font: 'Georgia', serif;
+    --body-font: 'Arial', sans-serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    
+    /* Page dimensions */
+    --container-width: 1200px;
+    --page-margin: 16px;
+    --book-page-line-height: 32px;
+
+    /* Card dimensions - for standardized boxes */
+    --service-card-height: 280px;
+    --service-card-width: 280px;
+    --contact-card-height: 220px;
+    --contact-card-width: 250px;
+    --service-heading-height: 56px;
+    --contact-heading-height: 45px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--page-background);
+    position: relative;
+    overflow-x: hidden;
+    padding: var(--spacing-xl) 0;
+    /* Added properties for text containment */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Main notebook page that scrolls with content */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 60px);
+    max-width: 1400px;
+    height: 100%;
+    background-color: var(--background-color);
+    /* CSS-only background to look like lined paper */
+    background-image: 
+        linear-gradient(90deg, 
+            transparent calc(40px - 1px), 
+            var(--margin-color) calc(40px), 
+            var(--margin-color) calc(40px + 1px), 
+            transparent calc(40px + 2px)
+        ),
+        linear-gradient(
+            var(--background-color) calc(var(--book-page-line-height) - 1px), 
+            var(--line-color) 1px
+        );
+    background-size: 100% var(--book-page-line-height);
+    z-index: -2;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    border-left: 1px solid #D0C0A0;
+    border-right: 1px solid #D0C0A0;
+}
+
+/* Top and bottom notebook edges */
+.notebook-top-edge, .notebook-bottom-edge {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 60px);
+    max-width: 1400px;
+    height: 20px;
+    z-index: -1;
+}
+
+.notebook-top-edge {
+    top: -5px;
+    background-color: var(--background-color);
+    border-radius: 5px 5px 0 0;
+    border-top: 3px solid #D0C0A0;
+    box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.1);
+    background-image: repeating-linear-gradient(90deg, 
+        transparent, transparent 15px, 
+        #E6D7BA 15px, #E6D7BA 16px,
+        transparent 16px, transparent 25px);
+}
+
+.notebook-bottom-edge {
+    bottom: -5px;
+    background-color: var(--background-color);
+    border-radius: 0 0 5px 5px;
+    border-bottom: 3px solid #D0C0A0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Book corner tear */
+.notebook-tear {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at bottom right, transparent 50px, rgba(255,235,205,0.7) 51px);
+    z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2:after {
+    content: '';
+    display: block;
+    width: 70%;
+    height: 3px;
+    background-color: var(--secondary-color);
+    margin: var(--spacing-xs) auto 0;
+}
+
+h3 {
+    font-size: 1.75rem;
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--page-margin);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: 2px solid var(--primary-color);
+}
+
+.primary-btn:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== HEADER & NAVIGATION ===== */
+#header {
+    position: fixed;
+    top: 15px; /* Adjusted to account for notebook edge */
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 0;
+    transition: all 0.3s ease;
+    max-width: calc(100% - 80px);
+    margin: 0 auto;
+    border-radius: 5px;
+}
+
+#header.scrolled {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xs) var(--spacing-md);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.header-bg-img {
+    max-height: 120px;
+    width: auto;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#back-to-top {
+    display: block;
+    text-decoration: none;
+}
+
+#header.scrolled .header-bg-img {
+    max-height: 80px;
+}
+
+#main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links.hidden {
+    display: none;
+}
+
+#main-nav li {
+    margin-left: var(--spacing-md);
+}
+
+#main-nav a {
+    color: var(--text-color);
+    font-weight: 600;
+    position: relative;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+#main-nav a:after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: all 0.3s ease;
+}
+
+#main-nav a:hover {
+    color: var(--primary-color);
+}
+
+#main-nav a:hover:after,
+#main-nav a.active:after {
+    width: 100%;
+}
+
+.language-toggle {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: var(--spacing-md);
+}
+
+.language-toggle span {
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.language-toggle span:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.language-toggle span.active {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 24px;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* ===== SECTIONS GENERAL ===== */
+.chapter {
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+}
+
+.chapter .container {
+    background-color: transparent;
+    padding: var(--spacing-md);
+    position: relative;
+    z-index: 5;
+    max-width: 1000px;
+    width: 90%;
+}
+
+.chapter h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    /* Added properties for text containment */
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-wrap: break-word;
+    padding: 0 10px;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+/* ===== HERO SECTION ===== */
+/* Hero section removed */
+
+/* ===== EVENTS CAROUSEL ===== */
+.events-section {
+    margin-top: 150px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: none;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    display: block;
+}
+
+.event-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.carousel-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background-color: white;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--text-color);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-control:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.carousel-control.prev {
+    left: 15px;
+}
+
+.carousel-control.next {
+    right: 15px;
+}
+
+/* ===== ABOUT SECTION ===== */
+#about {
+    background-color: var(--section-background);
+    padding-top: calc(var(--spacing-xl) + 150px);
+}
+
+.content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.text-content {
+    flex: 1;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+}
+
+.duck-image {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+/* ===== SERVICES SECTION ===== */
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start; /* Align items at the top instead of stretching */
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--section-background);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    text-align: center;
+    /* Fixed size */
+    width: 280px;
+    height: 350px; /* Fixed height */
+    /* Important: create a stacking context for absolute positioning */
+    position: relative;
+    z-index: 1;
+    /* Important: prevent content changes from affecting layout */
+    overflow: hidden;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+    /* Use flexbox for vertical layout with distinct sections */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Service card structured in distinct vertical sections */
+.service-card .service-icon {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.service-card .service-icon img {
+    max-height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.service-card h3 {
+    width: 100%;
+    margin: 0 0 15px 0;
+    padding: 0 10px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.service-card p {
+    width: 100%;
+    margin: 0;
+    padding: 0 15px;
+    flex-grow: 1;
+    overflow-y: auto; /* Allow scrolling if content is too long */
+    position: relative;
+}
+
+/* Service card hover effect */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Special case for longer titles */
+.service-card h3.long-title {
+    font-size: 1.1rem; /* Smaller font size to fit the same space */
+    line-height: 1.3;
+}
+
+/* Style paragraphs in service cards */
+.service-card p {
+    /* Absolutely locked position below the heading */
+    position: absolute;
+    top: 170px; /* Position below the heading */
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    margin: 0;
+    /* Text handling */
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: normal;
+    /* Ensure text stays visible */
+    overflow: visible;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    /* Absolutely locked position at the top */
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translate3d(0,0,0);
+    will-change: transform;
+}
+
+/* Add specific styling for service card headings */
+.service-card h3 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    text-align: center;
+    /* Absolutely locked position below the icon */
+    position: absolute;
+    top: 110px; /* Position below the icon */
+    left: 0;
+    width: 100%;
+    padding: 0 15px;
+    margin: 0;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+}
+
+/* Special case for Social Media Management heading which is longer */
+.service-card h3.long-title {
+    font-size: 1.1rem; /* Smaller font size to fit the same space */
+    line-height: 1.3;
+}
+
+.icon-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-wrapper {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start; /* Align items at the top instead of stretching */
+    position: relative; /* Added for z-index context */
+    z-index: 5; /* Ensure it's above background elements */
+}
+
+.contact-info {
+    flex: 1 1 400px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start; /* Align items at the top instead of stretching */
+}
+
+.contact-item {
+    background-color: var(--section-background);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    /* Fixed size */
+    width: 280px;
+    height: 300px; /* Adjusted height */
+    /* Create a stacking context */
+    position: relative;
+    z-index: 1;
+    /* Prevent content changes from affecting layout */
+    overflow: hidden;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+    /* Disable any transitions that could cause movement */
+    transition: none;
+    /* Use flexbox for vertical layout with distinct sections */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Add spacing at the top for the icon */
+    padding-top: var(--spacing-md);
+    box-sizing: border-box; /* Ensure padding is included in height */
+}
+
+.contact-form-wrapper {
+    flex: 1 1 400px;
+    max-width: 500px;
+}
+
+/* Contact item with structured vertical sections */
+.contact-item-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px; /* Reduced bottom margin */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Ensure icons stay at the top */
+    flex-shrink: 0;
+}
+
+.contact-item h3 {
+    width: 100%;
+    margin: 0 0 10px 0; /* Reduced margin for better spacing */
+    padding: 0 15px;
+    min-height: 30px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+    /* Disable any transitions that could cause movement */
+    transition: none;
+    /* Ensure headings don't shrink */
+    flex-shrink: 0;
+    font-size: 1.2rem; /* Consistent font size */
+}
+
+.contact-item h3:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    width: 50%;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+/* Contact item text content */
+.contact-item p {
+    width: 100%;
+    margin: 0; /* Removed bottom margin */
+    padding: 0 15px; /* Reduced side padding */
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: break-word; /* Changed from normal to break-word */
+    overflow: visible;
+    /* Hardware acceleration to prevent text movement */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+    position: relative;
+    /* Allow text to grow/shrink as needed */
+    flex: 0 1 auto;
+    font-size: 1rem; /* Ensure consistent text size */
+    line-height: 1.4; /* Better line height for readability */
+}
+
+.social-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0; /* Increased top margin */
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Changed to column for better layout */
+    justify-content: center;
+    align-items: center; /* Center items horizontally */
+    gap: 12px; /* Increased spacing between items */
+    transform: translate3d(0,0,0);
+    will-change: transform;
+    transition: none;
+    position: relative;
+    /* Fill available space */
+    flex: 1 1 auto;
+}
+
+.social-links-list li {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.social-links-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: color 0.3s ease;
+    font-size: 1.1em; /* Increased font size */
+}
+
+.social-links-list a img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    position: relative;
+}
+
+.social-links-list a:hover {
+    color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Special treatment for different contact items */
+.location-item p {
+    margin-top: 30px; /* Increased top margin */
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+}
+
+/* Email item specific style */
+.contact-item:first-child p {
+    padding-top: 0; /* Removed top padding */
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    margin-top: 30px; /* Added specific top margin */
+}
+
+.contact-item:first-child .encoded-email {
+    word-break: break-word;
+    max-width: 100%; /* Ensure it doesn't overflow */
+    text-align: center; /* Center the text */
+}
+
+/* Social media item specific style */
+.contact-item:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.contact-item:nth-child(2) p {
+    margin-bottom: 5px; /* Reduced bottom margin */
+    margin-top: 0; /* Remove top margin */
+}
+
+.contact-item:nth-child(2) .social-links-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: var(--body-font);
+}
+
+.encoded-email:before {
+    content: attr(data-name) "@" attr(data-domain) "." attr(data-tld);
+    word-break: break-word; /* Changed from break-all to break-word */
+    display: inline-block;
+    width: 100%;
+    font-size: 1.1em;
+    line-height: 1.4;
+    margin-top: 0; /* Removed top margin */
+}
+
+/* Phone number obfuscation */
+.phone-number span {
+    unicode-bidi: bidi-override;
+    direction: rtl;
+}
+
+/* ===== FOOTER ===== */
+#footer {
+    background-color: transparent;
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+    position: relative;
+    margin-top: var(--spacing-xl);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.social-link img {
+    max-width: 70%;
+    max-height: 70%;
+}
+
+.social-link:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.copyright {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+    /* Ensure animation doesn't affect layout or positioning */
+    transform: translate3d(0,0,0);
+    will-change: opacity;
+}
+
+/* Prevent animations for elements that should remain fixed */
+.no-animation {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+}
+
+/* Ensure text in no-animation elements stays fixed */
+.no-animation h3,
+.no-animation p,
+.no-animation ul,
+.no-animation li {
+    position: relative;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    :root {
+        --spacing-xl: 4rem;
+        --service-card-width: 250px;
+        --contact-card-width: 220px;
+    }
+    
+    h1 {
+        font-size: 3rem;
+    }
+    
+    h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 3rem;
+        --spacing-xl: 3.5rem;
+        --service-card-width: 100%;
+        --contact-card-width: 100%;
+    }
+    
+    body::before {
+        width: calc(100% - 30px);
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    #header {
+        max-width: calc(100% - 30px);
+    }
+    
+    .header-content {
+        flex-wrap: wrap;
+    }
+    
+    .logo-container {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .header-bg-img {
+        max-height: 100px;
+    }
+    
+    .language-toggle {
+        font-size: 0.9rem;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    /* Events carousel responsive styles */
+    .events-section {
+        margin-top: 130px;
+    }
+    
+    .carousel-control {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    #main-nav {
+        position: fixed;
+        top: 100px; /* Adjusted for header with logo */
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 100px);
+        background-color: var(--section-background);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: var(--spacing-lg);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+    
+    #main-nav.active {
+        left: 0;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #main-nav li {
+        margin: var(--spacing-sm) 0;
+        margin-left: 0;
+    }
+    
+    .language-toggle {
+        margin-right: 0;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .content-wrapper,
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    
+    .duck-image {
+        max-height: 250px;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .contact-item {
+        width: 100%;
+        max-width: 350px;
+        height: 300px; /* Consistent height for tablet */
+        margin-bottom: 20px; /* Add space between stacked items */
+    }
+    
+    .service-card {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+    
+    .services-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 576px) {
+    :root {
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+    }
+    
+    #header {
+        max-width: calc(100% - 20px);
+    }
+    
+    .header-content {
+        padding: var(--spacing-xs);
+    }
+    
+    .logo-container {
+        justify-content: center;
+    }
+    
+    /* Mobile service card adjustments */
+    .service-card {
+        width: 100%;
+        max-width: 300px;
+        height: 320px; /* Slightly shorter fixed height for mobile */
+        padding: var(--spacing-sm);
+        margin: 0 auto var(--spacing-md);
+    }
+    
+    /* Mobile contact item adjustments */
+    .contact-item {
+        width: 100%;
+        max-width: 300px;
+        height: 280px; /* Increased height for mobile to accommodate content */
+        padding: var(--spacing-sm);
+        margin: 0 auto var(--spacing-md);
+        /* Keep using flexbox layout in mobile */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    /* Adjust spacing for mobile */
+    .service-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .contact-item-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 8px; /* Reduced margin for mobile */
+    }
+    
+    .header-bg-img {
+        max-height: 80px;
+    }
+    
+    .language-toggle {
+        font-size: 0.8rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.7rem;
+    }
+    
+    /* Service and contact typography for mobile */
+    .service-card h3, .contact-item h3 {
+        font-size: 1.2rem;
+    }
+    
+    .service-card p, .contact-item p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    /* Adjust positions for mobile */
+    .service-card .service-icon {
+        top: 15px;
+    }
+    
+    .service-card h3 {
+        top: 80px; /* Position below the smaller icon */
+    }
+    
+    .service-card p {
+        top: 135px; /* Position below the heading */
+    }
+    
+    .contact-item .contact-item-icon {
+        /* Remove absolute positioning */
+        position: relative;
+        top: auto;
+    }
+    
+    .contact-item h3 {
+        /* Remove absolute positioning */
+        position: relative;
+        top: auto;
+        margin: 0 0 8px 0; /* Reduced margin for mobile */
+        min-height: auto; /* Allow natural height */
+    }
+    
+    .contact-item p {
+        /* Remove absolute positioning */
+        position: relative;
+        top: auto;
+        margin: 0 0 8px 0; /* Consistent spacing */
+    }
+    
+    /* Events carousel mobile styles */
+    .events-section {
+        margin-top: 100px;
+        margin-bottom: 20px;
+    }
+    
+    /* Mobile-specific contact item adjustments */
+    .contact-item:first-child p {
+        margin-top: 20px; /* Reduced margin for mobile */
+    }
+    
+    .social-links-list {
+        margin-top: 10px; /* Reduced margin for mobile */
+        gap: 8px; /* Reduced gap for mobile */
+    }
+    
+    .social-links-list a {
+        font-size: 0.95em; /* Smaller font for mobile */
+        padding: 4px 8px;
+    }
+    
+    .location-item p {
+        margin-top: 20px; /* Reduced margin for mobile */
+    }
+    
+    .carousel-indicator {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .carousel-control {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    }
+    
+    .carousel-control.prev {
+        left: 5px;
+    }
+    
+    .carousel-control.next {
+        right: 5px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .notebook-top-edge, .notebook-bottom-edge {
+        width: calc(100% - 20px);
+    }
+    
+    .chapter .container {
+        padding: var(--spacing-sm);
+    }
+    
+    /* Mobile grid adjustments */
+    .services-grid, .contact-grid {
+        gap: var(--spacing-md);
+    }
+    
+    /* Social media adjustments for mobile */
+    .social-links-list {
+        gap: 10px;
+    }
+    
+    .social-link {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+    
+    /* Email protection adjustments for mobile */
+    .protected-email {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Text containment - ensures text fits in boxes regardless of language */
+p, h1, h2, h3, h4, h5, h6, li, span, a {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Additional text containment for service cards and contact items */
+.service-card p, .service-card h3, 
+.contact-item p, .contact-item h3 {
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
+    display: block;
+    /* Prevent text from being cut off */
+    overflow: visible;
+    /* Prevent text from moving around */
+    position: static;
+}
+
+/* Email Protection Styles */
+.protected-email {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* Added properties for text containment */
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-align: center;
+}
+
+.protected-email:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.email-note {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-style: italic;
+    margin-left: 0.5rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 375px) {
+    /* Extra small phone adjustments */
+    .contact-item {
+        height: 260px; /* Reduced height for very small screens */
+        padding: 10px;
+    }
+    
+    .contact-item h3 {
+        font-size: 1.1rem;
+    }
+    
+    .contact-item p,
+    .encoded-email:before {
+        font-size: 0.9em;
+    }
+    
+    .social-links-list a {
+        font-size: 0.9em;
+    }
+}
+
+/* This helps with bot protection by hiding elements that shouldn't be visible */
+.encoded-email:before {
+    content: "Please enable JavaScript to view email";
+    display: none;
+}
+
+/* Adding noise to confuse bots */
+.encoded-email .noise {
+    display: none;
+}

@@ -1,0 +1,36 @@
+# robots.txt for Agencja Promocyjna Kaczki Katastrofy
+# Optimized to reduce spam while allowing legitimate crawlers
+
+User-agent: *
+Allow: /
+Disallow: /assets/
+Disallow: /thank-you.html
+Disallow: /admin/
+Disallow: /*?*
+
+# Block known spam bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Allow Google to index everything
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow Bing to index everything
+User-agent: Bingbot
+Allow: /
+
+# Sitemap location (to be updated when site is live)
+Sitemap: https://yourwebsiteurl.com/sitemap.xml
