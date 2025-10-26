@@ -3,6 +3,164 @@
  * Main JavaScript File
  */
 
+/**
+ * Initialize contact form functionality
+ */
+function initContactForm() {
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    
+    if (contactForm) {
+        // Get form elements
+        const nameInput = contactForm.querySelector('#name');
+        const emailInput = contactForm.querySelector('#email');
+        const messageInput = contactForm.querySelector('#message');
+        
+        // Email validation function
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Validate email on input
+        if (emailInput) {
+            emailInput.addEventListener('blur', function() {
+                const email = emailInput.value.trim();
+                if (email && !isValidEmail(email)) {
+                    emailInput.setCustomValidity('Please enter a valid email address');
+                    showFieldError(emailInput, 'Please enter a valid email address');
+                } else {
+                    emailInput.setCustomValidity('');
+                    clearFieldError(emailInput);
+                }
+            });
+        }
+        
+        // Real-time validation for name
+        if (nameInput) {
+            nameInput.addEventListener('blur', function() {
+                const name = nameInput.value.trim();
+                if (name.length < 2) {
+                    showFieldError(nameInput, 'Name must be at least 2 characters');
+                } else {
+                    clearFieldError(nameInput);
+                }
+            });
+        }
+        
+        // Real-time validation for message
+        if (messageInput) {
+            messageInput.addEventListener('blur', function() {
+                const message = messageInput.value.trim();
+                if (message.length < 10) {
+                    showFieldError(messageInput, 'Message must be at least 10 characters');
+                } else {
+                    clearFieldError(messageInput);
+                }
+            });
+        }
+        
+        // Form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(contactForm);
+            const name = formData.get('name').trim();
+            const email = formData.get('email').trim();
+            const message = formData.get('message').trim();
+            
+            // Validate all fields
+            let isValid = true;
+            
+            if (name.length < 2) {
+                showFieldError(nameInput, 'Name must be at least 2 characters');
+                isValid = false;
+            }
+            
+            if (!isValidEmail(email)) {
+                showFieldError(emailInput, 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            if (message.length < 10) {
+                showFieldError(messageInput, 'Message must be at least 10 characters');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                if (formStatus) {
+                    formStatus.textContent = 'Please correct the errors above';
+                    formStatus.className = 'form-status error';
+                    formStatus.style.display = 'block';
+                }
+                return;
+            }
+            
+            // Create mailto link
+            const subject = `Contact from ${name}`;
+            const body = `Hello,\n\nMy name is ${name}.\n\n${message}\n\nBest regards,\n${name}\n${email}`;
+            const mailtoLink = `mailto:katastrofa@kaskikatastrofy.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Show success message
+            if (formStatus) {
+                formStatus.textContent = '✓ Redirecting to email...';
+                formStatus.className = 'form-status success';
+                formStatus.style.display = 'block';
+            }
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Reset form after a moment
+            setTimeout(() => {
+                contactForm.reset();
+                clearAllErrors();
+                if (formStatus) {
+                    formStatus.style.display = 'none';
+                }
+            }, 2000);
+        });
+    }
+    
+    // Helper functions for error display
+    function showFieldError(field, message) {
+        // Remove existing error message
+        const existingError = field.parentNode.querySelector('.field-error');
+        if (existingError) {
+            existingError.remove();
+        }
+        
+        // Create error message element
+        const errorMsg = document.createElement('span');
+        errorMsg.className = 'field-error';
+        errorMsg.textContent = message;
+        
+        // Add error styling to field
+        field.style.borderColor = '#f44336';
+        
+        // Insert error message after the field
+        field.parentNode.appendChild(errorMsg);
+    }
+    
+    function clearFieldError(field) {
+        const errorMsg = field.parentNode.querySelector('.field-error');
+        if (errorMsg) {
+            errorMsg.remove();
+        }
+        field.style.borderColor = '';
+    }
+    
+    function clearAllErrors() {
+        const errors = document.querySelectorAll('.field-error');
+        errors.forEach(error => error.remove());
+        
+        const inputs = contactForm.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.style.borderColor = '';
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize the website functionality
     initNavigation();
@@ -13,6 +171,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initCarousel();
     updateCopyrightYear();
     initBackToTop();
+    initContactForm();
+    initMobileHeaderAutoHide();
 });
 
 /**
@@ -20,10 +180,21 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 function initBackToTop() {
     const backToTopLink = document.getElementById('back-to-top');
+    const logoImg = document.querySelector('.header-bg-img');
     
-    if (backToTopLink) {
+    if (backToTopLink && logoImg) {
         backToTopLink.addEventListener('click', function(e) {
             e.preventDefault();
+            
+            // Add spinning animation
+            logoImg.classList.add('spinning');
+            
+            // Remove the spinning class after animation completes
+            setTimeout(() => {
+                logoImg.classList.remove('spinning');
+            }, 600); // Match the animation duration (0.6s)
+            
+            // Scroll to top
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'
@@ -80,72 +251,35 @@ function initNavigation() {
         });
     }
     
-    // Navigation links smooth scroll
+    // Navigation links - let browser handle smooth scrolling with CSS
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
             // Close mobile menu if open
             if (mainNav.classList.contains('active')) {
                 mainNav.classList.remove('active');
                 menuToggle.classList.remove('active');
             }
             
-            // Get the target section id
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                // Smooth scroll to the section
-                window.scrollTo({
-                    top: targetSection.offsetTop - 80, // Adjust for header height
-                    behavior: 'smooth'
-                });
-            }
+            // Let the browser handle the navigation with CSS scroll-behavior
+            // The scroll-padding-top CSS property will handle the offset
         });
     });
     
-    // Language toggle functionality - add direct event listeners to each button
+    // Language toggle functionality - redirect to separate language pages
     const enLangBtn = document.getElementById('en-lang');
     const plLangBtn = document.getElementById('pl-lang');
     
     if (enLangBtn) {
         enLangBtn.addEventListener('click', function() {
-            console.log('English language button clicked');
-            
-            // Update active states
-            enLangBtn.classList.add('active');
-            if (plLangBtn) plLangBtn.classList.remove('active');
-            
-            // Update navigation visibility
-            const plNav = document.querySelector('.nav-links.pl');
-            const enNav = document.querySelector('.nav-links.en');
-            
-            if (plNav) plNav.classList.add('hidden');
-            if (enNav) enNav.classList.remove('hidden');
-            
-            // Update content
-            switchToEnglish();
+            console.log('English language button clicked - redirecting to English version');
+            window.location.href = 'en/index.html';
         });
     }
     
     if (plLangBtn) {
         plLangBtn.addEventListener('click', function() {
-            console.log('Polish language button clicked');
-            
-            // Update active states
-            plLangBtn.classList.add('active');
-            if (enLangBtn) enLangBtn.classList.remove('active');
-            
-            // Update navigation visibility
-            const plNav = document.querySelector('.nav-links.pl');
-            const enNav = document.querySelector('.nav-links.en');
-            
-            if (enNav) enNav.classList.add('hidden');
-            if (plNav) plNav.classList.remove('hidden');
-            
-            // Update content
-            switchToPolish();
+            console.log('Polish language button clicked - redirecting to Polish version');
+            window.location.href = '../index.html';
         });
     }
 }
@@ -156,6 +290,23 @@ function initNavigation() {
 function switchToEnglish() {
     console.log('Executing switchToEnglish function');
     
+    // Hero section
+    const heroTitle = document.querySelector('#hero h1');
+    if (heroTitle) {
+        heroTitle.innerHTML = 'Book Promotion Agency<br><span class="gradient-text">Kaczki Katastrofy</span>';
+    }
+    
+    const heroSubtitle = document.querySelector('.hero-subtitle');
+    if (heroSubtitle) {
+        heroSubtitle.textContent = 'Professional promotion of children\'s books and valuable literature';
+    }
+    
+    const heroButtons = document.querySelectorAll('.hero-cta .btn');
+    if (heroButtons.length >= 2) {
+        heroButtons[0].textContent = 'Get to know us';
+        heroButtons[1].textContent = 'Contact us';
+    }
+    
     // About section
     const aboutHeading = document.querySelector('#about h2');
     if (aboutHeading) {
@@ -165,7 +316,7 @@ function switchToEnglish() {
     // About section paragraphs
     const aboutParagraphs = document.querySelectorAll('#about .text-content p');
     if (aboutParagraphs.length >= 3) {
-        aboutParagraphs[0].textContent = 'Hello! I\'m Katarzyna Domańska, founder of Duck Catastrophe Promotion Agency. I\'m passionate about reading children\'s books and dedicated to promoting valuable literature and culture.';
+        aboutParagraphs[0].textContent = 'Hello! I\'m Katarzyna Domańska, founder of Agencja Promocyjna Kaczki Katastrofy. I\'m passionate about reading children\'s books and dedicated to promoting valuable literature and culture.';
         aboutParagraphs[1].textContent = 'My mission is to connect exceptional books with their ideal audience, with a special focus on children\'s literature. I believe good books have the power to change lives and shape young minds.';
         aboutParagraphs[2].textContent = 'With my experience and creativity, I help authors and publishers reach a wider audience, creating meaningful connections between creators and readers.';
     }
@@ -272,7 +423,7 @@ function switchToEnglish() {
     // Footer
     const copyright = document.querySelector('.copyright');
     if (copyright) {
-        copyright.innerHTML = `© <span id="current-year">2025</span> Duck Catastrophe Promotion Agency - Katarzyna Domańska. All rights reserved.`;
+        copyright.innerHTML = `© <span id="current-year">2025</span> Agencja Promocyjna Kaczki Katastrofy - Katarzyna Domańska. All rights reserved.`;
         // Make sure the year span still has the current year
         updateCopyrightYear();
     }
@@ -289,6 +440,23 @@ function switchToEnglish() {
  */
 function switchToPolish() {
     console.log('Executing switchToPolish function');
+    
+    // Hero section
+    const heroTitle = document.querySelector('#hero h1');
+    if (heroTitle) {
+        heroTitle.innerHTML = 'Agencja Promocyjna<br><span class="gradient-text">Kaczki Katastrofy</span>';
+    }
+    
+    const heroSubtitle = document.querySelector('.hero-subtitle');
+    if (heroSubtitle) {
+        heroSubtitle.textContent = 'Profesjonalna promocja książek dla dzieci i wartościowej literatury';
+    }
+    
+    const heroButtons = document.querySelectorAll('.hero-cta .btn');
+    if (heroButtons.length >= 2) {
+        heroButtons[0].textContent = 'Poznaj nas';
+        heroButtons[1].textContent = 'Skontaktuj się';
+    }
     
     // About section
     const aboutHeading = document.querySelector('#about h2');
@@ -745,4 +913,49 @@ function initCarousel() {
     
     // Start autoplay
     startAutoPlay();
+}
+
+/**
+ * Initialize mobile header auto-hide behavior
+ */
+function initMobileHeaderAutoHide() {
+    const header = document.getElementById('header');
+    let lastScrollTop = 0;
+    let ticking = false;
+    
+    function handleScroll() {
+        // Only run on mobile devices
+        if (window.innerWidth <= 768 && header) {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    // Hide header when scrolling down, show when scrolling up
+                    if (scrollTop > lastScrollTop && scrollTop > 150) {
+                        header.classList.add('hidden');
+                    } else if (scrollTop < lastScrollTop) {
+                        header.classList.remove('hidden');
+                    }
+                    
+                    lastScrollTop = scrollTop;
+                    ticking = false;
+                });
+                
+                ticking = true;
+            }
+        } else {
+            // Remove hidden class on desktop
+            if (header) {
+                header.classList.remove('hidden');
+            }
+        }
+    }
+    
+    // Add scroll listener
+    window.addEventListener('scroll', handleScroll);
+    
+    // Also handle resize for responsive mode
+    window.addEventListener('resize', function() {
+        lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    });
 }

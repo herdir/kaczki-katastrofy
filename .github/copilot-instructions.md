@@ -28,6 +28,8 @@ This is a one-page website for Katarzyna Domańska's book promotion agency speci
 - Optimize for SEO and performance
 - Use best practices for security
 - Design for easy Squarespace integration
+- use every extension available in cursor to help and install the missing ones
+- ask questions to help direct you to the right direction
 
 ## Features Implemented
 

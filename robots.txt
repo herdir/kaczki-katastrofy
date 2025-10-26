@@ -1,14 +1,29 @@
 # robots.txt for Agencja Promocyjna Kaczki Katastrofy
-# Optimized to reduce spam while allowing legitimate crawlers
+# Optimized for SEO and spam protection
 
 User-agent: *
 Allow: /
-Disallow: /assets/
-Disallow: /thank-you.html
-Disallow: /admin/
-Disallow: /*?*
+Allow: /en/
+Allow: /en/index.html
+Allow: /index.html
 
-# Block known spam bots
+# Block unnecessary directories
+Disallow: /assets/
+Disallow: /src/
+Disallow: /design/
+Disallow: /.github/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /test/
+
+# Block query parameters and tracking
+Disallow: /*?*
+Disallow: /*&*
+Disallow: /thank-you.html
+Disallow: /404.html
+
+# Block known spam bots and aggressive crawlers
 User-agent: AhrefsBot
 Disallow: /
 
@@ -21,16 +36,40 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-# Allow Google to index everything
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+# Allow major search engines
 User-agent: Googlebot
 Allow: /
+Allow: /en/
+Allow: /en/index.html
 
 User-agent: Googlebot-Image
 Allow: /
+Allow: /assets/images/
+Allow: /assets/logos/
+Allow: /assets/icons/
 
-# Allow Bing to index everything
 User-agent: Bingbot
 Allow: /
+Allow: /en/
+Allow: /en/index.html
 
-# Sitemap location (to be updated when site is live)
+User-agent: DuckDuckBot
+Allow: /
+Allow: /en/
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
+
+# Sitemap locations
 Sitemap: https://yourwebsiteurl.com/sitemap.xml
+Sitemap: https://yourwebsiteurl.com/sitemap-pl.xml
+Sitemap: https://yourwebsiteurl.com/sitemap-en.xml
