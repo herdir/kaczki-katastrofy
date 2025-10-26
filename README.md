@@ -1,28 +1,18 @@
 # Agencja Promocyjna Kaczki Katastrofy
 
-A playful, modern promotional website for Katarzyna Domańska's book promotion agency specializing in children's books.
+Website for a promotion agency focusing on children's books.
 
-## Project Overview
+## What's This?
 
-This website features a whimsical "paper-stack" design with playful paper sheet elements, a duck mascot throughout, and a delightful post-it note contact form. The site is fully bilingual (Polish and English) with mobile-optimized navigation and smooth animations.
+One-page website with a paper-stack design. Polish and English versions. Duck mascot theme.
 
 ## Features
 
-### Design & UX
-- **Playful Paper-Stack Design**: Paper sheet elements with subtle rotations and shadows
-- **Duck Mascot**: "Kaczka Katastrofa" mascot appears throughout the site
-- **Post-it Note Contact Form**: Styled like a yellow sticky note with validation
-- **Smooth Animations**: Logo spins on click, paper sheets lift on hover
-- **Mobile-Optimized**: Auto-hide header on mobile when scrolling down
-- **Responsive**: Perfect experience on all devices (desktop, tablet, mobile)
-
-### Technical Features
-- **Fully Bilingual**: Polish (PL) and English (EN) versions
-- **SEO Optimized**: Comprehensive meta tags, structured data, sitemap, and robots.txt
-- **Local Fonts**: No external dependencies - all fonts hosted locally
-- **Accessibility**: WCAG compliant with proper ARIA labels
-- **Contact Form Validation**: Real-time email validation with error messages
-- **Performance**: Hardware-accelerated animations, lazy loading, optimized assets
+- Bilingual (Polish/English)
+- Mobile responsive
+- Contact form with validation
+- Local fonts (no external dependencies)
+- SEO optimized
 
 ## File Structure
 
@@ -56,89 +46,29 @@ This website features a whimsical "paper-stack" design with playful paper sheet 
 └── README.md               # This file
 ```
 
-## Setup and Customization
+## Usage
 
-### Local Development
+Open `index.html` in a browser. That's it.
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/herdir/kaczki-katastrofy.git
-   cd kaczki-katastrofy
-   ```
+For English version: open `en/index.html`
 
-2. **Open in browser**:
-   - Simply open `index.html` in your browser for Polish version
-   - Or open `en/index.html` for English version
-   - No build step required!
+## Customize
 
-3. **Customize**:
-   - Edit `index.html` and `en/index.html` for content
-   - Modify `src/css/style.css` for styling
-   - Update `src/js/script.js` for functionality
-
-### Design System
-
-**Colors**:
-- Primary: `#FFD43B` (Bright Yellow)
-- Secondary: `#FF8C00` (Dark Orange)
-- Accent: `#FFA500` (Orange)
-- Text: `#2C2C2C` (Dark Gray)
-- Background: `#FFFEF7` (Cream White)
-
-**Typography**:
-- Georgia (Heading, Body, Accent)
-- All fonts loaded locally in `assets/fonts/`
-
-### Key Files
-
-- `index.html` - Main Polish page
-- `en/index.html` - English version
-- `src/css/style.css` - All styling
-- `src/js/script.js` - Interactive features
+- Content: Edit `index.html` and `en/index.html`
+- Styling: Edit `src/css/style.css`
+- Functionality: Edit `src/js/script.js`
 
 ## Browser Compatibility
 
-✅ **Modern Browsers**:
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Android Chrome)
+Works on Chrome, Firefox, Safari, Edge. Mobile browsers too.
 
-## Performance
+## Technical Details
 
-- **Local Fonts**: No Google Fonts or external dependencies
-- **Optimized**: Minimal CSS/JS footprint
-- **Fast Loading**: Hardware-accelerated animations
-- **Lazy Loading**: Images load on demand
-- **Mobile-First**: Responsive design optimized for all devices
-
-## SEO & Accessibility
-
-- **SEO Optimized**: Meta tags, structured data, sitemap.xml
-- **Multilingual**: Proper hreflang tags for PL/EN
-- **Accessibility**: ARIA labels, semantic HTML
-- **Spam Protection**: Email obfuscation, robots.txt
-
-## Recent Updates
-
-### 2025-01-27
-- 🎨 Complete playful redesign with paper-stack theme
-- 🌍 Full bilingual support (Polish/English)
-- 📱 Mobile header auto-hide behavior
-- 📧 Working contact form with validation
-- ✅ SEO optimization (robots.txt, sitemap.xml)
-- 🎯 Local fonts implementation (no external deps)
-
-## Contributing
-
-This is a private project for Kaczki Katastrofy promotion agency.
-
-## License
-
-This project uses only open-source components and techniques.
+- Local fonts (no Google Fonts)
+- Responsive design
+- SEO optimized (robots.txt, sitemap.xml)
+- Email obfuscation for spam protection
 
 ---
 
-**Agencja Promocyjna Kaczki Katastrofy** - Katarzyna Domańska  
-Created: August 31, 2025 | Last Updated: January 27, 2025
+Updated: January 2025
