@@ -1,0 +1,9 @@
+<!-- This is an SVG placeholder for a book event image -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#2C91A6" />
+  <text x="400" y="100" font-family="Arial" font-size="36" fill="white" text-anchor="middle">Międzynarodowy Tydzień Czytania</text>
+  <text x="400" y="150" font-family="Arial" font-size="24" fill="white" text-anchor="middle">Online, 22-28 listopada 2025</text>
+  <rect x="200" y="180" width="400" height="150" fill="#F0E6D2" rx="10" ry="10" />
+  <text x="400" y="260" font-family="Arial" font-size="28" fill="#2C91A6" text-anchor="middle">Czytania na Żywo</text>
+  <text x="400" y="300" font-family="Arial" font-size="20" fill="#2C91A6" text-anchor="middle">Webinaria | Dyskusje | Warsztaty</text>
+</svg>

@@ -1,0 +1,75 @@
+# robots.txt for Agencja Promocyjna Kaczki Katastrofy
+# Optimized for SEO and spam protection
+
+User-agent: *
+Allow: /
+Allow: /en/
+Allow: /en/index.html
+Allow: /index.html
+
+# Block unnecessary directories
+Disallow: /assets/
+Disallow: /src/
+Disallow: /design/
+Disallow: /.github/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /test/
+
+# Block query parameters and tracking
+Disallow: /*?*
+Disallow: /*&*
+Disallow: /thank-you.html
+Disallow: /404.html
+
+# Block known spam bots and aggressive crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+# Allow major search engines
+User-agent: Googlebot
+Allow: /
+Allow: /en/
+Allow: /en/index.html
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /assets/images/
+Allow: /assets/logos/
+Allow: /assets/icons/
+
+User-agent: Bingbot
+Allow: /
+Allow: /en/
+Allow: /en/index.html
+
+User-agent: DuckDuckBot
+Allow: /
+Allow: /en/
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
+
+# Sitemap locations
+Sitemap: https://yourwebsiteurl.com/sitemap.xml
+Sitemap: https://yourwebsiteurl.com/sitemap-pl.xml
+Sitemap: https://yourwebsiteurl.com/sitemap-en.xml
