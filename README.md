@@ -1,101 +1,138 @@
 # Agencja Promocyjna Kaczki Katastrofy
 
-A one-page responsive website for Katarzyna Domańska's book promotion agency specializing in children's books.
+A playful, modern promotional website for Katarzyna Domańska's book promotion agency specializing in children's books.
 
 ## Project Overview
 
-This website is designed as a scrollable one-pager with internal navigation links that jump to different sections. Each section is styled as a CSS block. The background resembles lined pages of a book with a parallax scrolling effect.
+This website features a whimsical "paper-stack" design with playful paper sheet elements, a duck mascot throughout, and a delightful post-it note contact form. The site is fully bilingual (Polish and English) with mobile-optimized navigation and smooth animations.
 
 ## Features
 
-- Responsive design that works across all devices and browsers
-- Internal navigation with smooth scrolling
-- Parallax scrolling effect
-- Book page-like design with lined paper background
-- SEO optimized with proper meta tags and structured data
-- Accessibility compliant
-- Spam protection for contact information
-- Language toggle (PL | EN)
-- Flexbox layout for service cards and contact boxes
-- Hardware-accelerated animations for smooth performance
+### Design & UX
+- **Playful Paper-Stack Design**: Paper sheet elements with subtle rotations and shadows
+- **Duck Mascot**: "Kaczka Katastrofa" mascot appears throughout the site
+- **Post-it Note Contact Form**: Styled like a yellow sticky note with validation
+- **Smooth Animations**: Logo spins on click, paper sheets lift on hover
+- **Mobile-Optimized**: Auto-hide header on mobile when scrolling down
+- **Responsive**: Perfect experience on all devices (desktop, tablet, mobile)
+
+### Technical Features
+- **Fully Bilingual**: Polish (PL) and English (EN) versions
+- **SEO Optimized**: Comprehensive meta tags, structured data, sitemap, and robots.txt
+- **Local Fonts**: No external dependencies - all fonts hosted locally
+- **Accessibility**: WCAG compliant with proper ARIA labels
+- **Contact Form Validation**: Real-time email validation with error messages
+- **Performance**: Hardware-accelerated animations, lazy loading, optimized assets
 
 ## File Structure
 
 ```text
 /
-├── index.html          # Main HTML file
-├── src/                # Source code directory
-│   ├── css/            # CSS styles
-│   │   └── style.css   # Main stylesheet
-│   └── js/             # JavaScript files
-│       └── script.js   # Main JavaScript functionality
-├── assets/             # Directory for website assets
-│   ├── logo.svg        # Company logo
-│   ├── header-bg.png   # Header background image
-│   ├── favicon.ico     # Site favicon
-│   ├── og-image.jpg    # Open Graph image
-│   ├── about-duck.png  # About section image
-│   ├── service-icon*.png # Service icons
-│   ├── social-icon.png # Social media icon
-│   └── events/         # Event carousel images
-│       └── event*.svg  # Event images
-├── design/             # Design assets and resources
-│   ├── logos/          # Logo variations and designs
-│   ├── source-images/  # Original source images
-│   └── notes/          # Design notes and screenshots
-├── robots.txt          # Rules for web crawlers
-└── README.md           # Project documentation
+├── index.html              # Polish version (main)
+├── en/
+│   ├── index.html          # English version
+│   └── src/
+│       └── js/
+│           └── script.js   # English JS
+├── src/                    # Source code directory
+│   ├── css/
+│   │   └── style.css       # Main stylesheet
+│   └── js/
+│       └── script.js       # Main JavaScript
+├── assets/                  # Website assets
+│   ├── logos/              # Company logos
+│   ├── images/             # Site images
+│   ├── icons/              # Service & social icons
+│   ├── events/             # Event carousel SVGs
+│   ├── fonts/              # Local font files
+│   │   ├── CrimsonText/    # Serif font (headings)
+│   └── source-sans-pro/    # Sans-serif font (body)
+├── design/                 # Design resources
+│   ├── logos/              # Logo design variations
+│   ├── source-images/      # Original artwork
+│   └── notes/              # Design brief screenshots
+├── robots.txt              # Search engine rules
+├── sitemap.xml             # SEO sitemap
+└── README.md               # This file
 ```
 
 ## Setup and Customization
 
-### How to Use
+### Local Development
 
-1. Replace placeholder files in the `assets` directory with actual files:
-   - `logo.svg`: Your company logo
-   - `background-lines.png`: Background texture for the page
-   - `favicon.ico`: Website favicon
-   - `og-image.jpg`: Image for social media sharing
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/herdir/kaczki-katastrofy.git
+   cd kaczki-katastrofy
+   ```
 
-2. Customize colors and fonts in `style.css`:
-   - Update the CSS variables in the `:root` selector to match your brand colors
-   - Replace font definitions as needed
+2. **Open in browser**:
+   - Simply open `index.html` in your browser for Polish version
+   - Or open `en/index.html` for English version
+   - No build step required!
 
-3. Update content in `index.html`:
-   - Replace placeholder text with your actual content
-   - Update SEO meta tags and structured data with your information
-   - Add your social media links in the footer section
+3. **Customize**:
+   - Edit `index.html` and `en/index.html` for content
+   - Modify `src/css/style.css` for styling
+   - Update `src/js/script.js` for functionality
 
-### Squarespace Integration
+### Design System
 
-This website is designed to be easily imported into Squarespace:
+**Colors**:
+- Primary: `#FFD43B` (Bright Yellow)
+- Secondary: `#FF8C00` (Dark Orange)
+- Accent: `#FFA500` (Orange)
+- Text: `#2C2C2C` (Dark Gray)
+- Background: `#FFFEF7` (Cream White)
 
-1. Download all files from this repository
-2. Go to your Squarespace dashboard
-3. Navigate to Design > Custom CSS
-4. Copy the contents of `style.css` into the Custom CSS editor
-5. For HTML/JavaScript sections, create Code Blocks in Squarespace and paste the relevant content
+**Typography**:
+- Georgia (Heading, Body, Accent)
+- All fonts loaded locally in `assets/fonts/`
+
+### Key Files
+
+- `index.html` - Main Polish page
+- `en/index.html` - English version
+- `src/css/style.css` - All styling
+- `src/js/script.js` - Interactive features
 
 ## Browser Compatibility
 
+✅ **Modern Browsers**:
 - Chrome (latest)
 - Firefox (latest)
 - Safari (latest)
 - Edge (latest)
 - Mobile browsers (iOS Safari, Android Chrome)
 
-## Performance Optimization
+## Performance
 
-- Minimal external dependencies
-- Optimized images (replace placeholders with optimized versions)
-- Lazy loading for images
-- CSS and JavaScript structured for performance
+- **Local Fonts**: No Google Fonts or external dependencies
+- **Optimized**: Minimal CSS/JS footprint
+- **Fast Loading**: Hardware-accelerated animations
+- **Lazy Loading**: Images load on demand
+- **Mobile-First**: Responsive design optimized for all devices
 
-## Security Features
+## SEO & Accessibility
 
-- Contact information obfuscation to reduce spam
-- Robots.txt configured to block spam bots
-- No external dependencies that could introduce vulnerabilities
+- **SEO Optimized**: Meta tags, structured data, sitemap.xml
+- **Multilingual**: Proper hreflang tags for PL/EN
+- **Accessibility**: ARIA labels, semantic HTML
+- **Spam Protection**: Email obfuscation, robots.txt
+
+## Recent Updates
+
+### 2025-01-27
+- 🎨 Complete playful redesign with paper-stack theme
+- 🌍 Full bilingual support (Polish/English)
+- 📱 Mobile header auto-hide behavior
+- 📧 Working contact form with validation
+- ✅ SEO optimization (robots.txt, sitemap.xml)
+- 🎯 Local fonts implementation (no external deps)
+
+## Contributing
+
+This is a private project for Kaczki Katastrofy promotion agency.
 
 ## License
 
@@ -103,4 +140,5 @@ This project uses only open-source components and techniques.
 
 ---
 
-Created on August 31, 2025
+**Agencja Promocyjna Kaczki Katastrofy** - Katarzyna Domańska  
+Created: August 31, 2025 | Last Updated: January 27, 2025
